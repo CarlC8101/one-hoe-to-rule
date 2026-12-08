@@ -15,6 +15,24 @@
   .shots { display: grid; gap: 16px; margin: 28px 0; }
   .shots img { width: 100%; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.12); }
   ul { padding-left: 1.2em; }
+  .hero { position: relative; margin: 24px 0 8px; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 28px rgba(60,30,5,.28); background: #2b1a0c; }
+  .hero video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .sound { position: absolute; right: 14px; bottom: 14px; border: 2px solid #f5c85c; background: rgba(36,22,10,.82); color: #fff3d6; font: inherit; font-size: .95rem; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+  .sound:hover { background: rgba(70,40,15,.9); }
+  @media (max-width: 640px) {
+    h1 { font-size: 1.5rem; }
+    header img { width: 72px; height: 72px; border-radius: 16px; }
+    .hero { overflow: visible; background: none; box-shadow: none; }
+    .hero video { border-radius: 14px; box-shadow: 0 6px 20px rgba(60,30,5,.25); }
+    .sound { position: static; display: block; margin: 10px 0 0 auto; }
+    .vids { grid-template-columns: 1fr; }
+  }
+  h2 { font-size: 1.35rem; margin: 36px 0 12px; }
+  .vids { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .vids figure { margin: 0; background: #fff8ea; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.10); }
+  .vids video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #2b1a0c; }
+  .vids figcaption { padding: 10px 14px 12px; font-weight: 600; }
+  .vids figcaption span { display: block; font-weight: 400; color: #7a6650; font-size: .9rem; }
   footer { margin-top: 40px; color: #7a6650; font-size: .9rem; }
   footer a, nav a { color: #2f7a35; margin-right: 16px; }
 </style>
@@ -29,6 +47,11 @@
   </div>
 </header>
 
+<div class="hero">
+  <video id="hero" src="videos/hero.mp4" poster="videos/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="一鋤定江山 精華預告"></video>
+  <button class="sound" id="sound" type="button">🔊 開聲音</button>
+</div>
+
 <p>蔬菜們造反了！拿起鋤頭、菜刀和澆水壺，守護你的菜園。角色自動攻擊，你只要拖曳走位、躲開首領大招，從升級三選一挑出最強搭配，把戰利品帶回家園越玩越強。</p>
 <ul>
   <li>6 大職業 × 24 種轉職，每一條都有專屬招式與技能線</li>
@@ -38,6 +61,15 @@
   <li>完全離線、免帳號、無廣告，支援 14 種語言</li>
 </ul>
 
+<h2>系統介紹影片 Gameplay Videos</h2>
+<div class="vids">
+  <figure><video src="videos/spirits.mp4" poster="videos/spirits.jpg" controls playsinline preload="none"></video><figcaption>守護靈獸大招<span>Guardian Spirit Ultimates</span></figcaption></figure>
+  <figure><video src="videos/bosses.mp4" poster="videos/bosses.jpg" controls playsinline preload="none"></video><figcaption>50 道關卡 × 20 巨型首領<span>50 Stages · 20 Giant Bosses</span></figcaption></figure>
+  <figure><video src="videos/biomes.mp4" poster="videos/biomes.jpg" controls playsinline preload="none"></video><figcaption>活著的菜園與環境連鎖<span>Living Biomes &amp; Terrain Combos</span></figcaption></figure>
+  <figure><video src="videos/classes.mp4" poster="videos/classes.jpg" controls playsinline preload="none"></video><figcaption>6 大職業 × 24 種轉職<span>6 Classes · 24 Job Paths</span></figcaption></figure>
+</div>
+
+<h2>遊戲畫面 Screenshots</h2>
 <div class="shots">
   <img src="01_fight.jpg" alt="戰鬥畫面">
   <img src="02_boss.jpg" alt="首領戰">
@@ -51,5 +83,18 @@
   <p>© 2026 一鋤定江山</p>
 </footer>
 </main>
+<script>
+  // 首頁精華片：預設靜音自動播放（瀏覽器規定），按鈕切換聲音；播其他影片時先暫停精華片
+  const hero = document.getElementById('hero'), btn = document.getElementById('sound');
+  btn.addEventListener('click', () => {
+    hero.muted = !hero.muted;
+    if (!hero.muted) { hero.currentTime = 0; hero.play(); }
+    btn.textContent = hero.muted ? '🔊 開聲音' : '🔇 靜音';
+  });
+  document.querySelectorAll('.vids video').forEach(v => v.addEventListener('play', () => {
+    hero.pause();
+    document.querySelectorAll('.vids video').forEach(o => { if (o !== v) o.pause(); });
+  }));
+</script>
 </body>
 </html>
