@@ -17,14 +17,11 @@
   ul { padding-left: 1.2em; }
   .hero { position: relative; margin: 24px 0 8px; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 28px rgba(60,30,5,.28); background: #2b1a0c; }
   .hero video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-  .sound { position: absolute; right: 14px; bottom: 14px; border: 2px solid #f5c85c; background: rgba(36,22,10,.82); color: #fff3d6; font: inherit; font-size: .95rem; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
-  .sound:hover { background: rgba(70,40,15,.9); }
   @media (max-width: 640px) {
     h1 { font-size: 1.5rem; }
     header img { width: 72px; height: 72px; border-radius: 16px; }
     .hero { overflow: visible; background: none; box-shadow: none; }
     .hero video { border-radius: 14px; box-shadow: 0 6px 20px rgba(60,30,5,.25); }
-    .sound { position: static; display: block; margin: 10px 0 0 auto; }
     .vids { grid-template-columns: 1fr; }
   }
   h2 { font-size: 1.35rem; margin: 36px 0 12px; }
@@ -49,7 +46,6 @@
 
 <div class="hero">
   <video id="hero" src="videos/hero.mp4" poster="videos/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="一鋤定江山 精華預告"></video>
-  <button class="sound" id="sound" type="button">🔊 開聲音</button>
 </div>
 
 <p>蔬菜們造反了！拿起鋤頭、菜刀和澆水壺，守護你的菜園。角色自動攻擊，你只要拖曳走位、躲開首領大招，從升級三選一挑出最強搭配，把戰利品帶回家園越玩越強。</p>
@@ -67,6 +63,8 @@
   <figure><video src="videos/bosses.mp4" poster="videos/bosses.jpg" controls playsinline preload="none"></video><figcaption>50 道關卡 × 20 巨型首領<span>50 Stages · 20 Giant Bosses</span></figcaption></figure>
   <figure><video src="videos/biomes.mp4" poster="videos/biomes.jpg" controls playsinline preload="none"></video><figcaption>活著的菜園與環境連鎖<span>Living Biomes &amp; Terrain Combos</span></figcaption></figure>
   <figure><video src="videos/classes.mp4" poster="videos/classes.jpg" controls playsinline preload="none"></video><figcaption>6 大職業 × 24 種轉職<span>6 Classes · 24 Job Paths</span></figcaption></figure>
+  <figure><video src="videos/basket.mp4" poster="videos/basket.jpg" controls playsinline preload="none"></video><figcaption>離線收成籃 × 圖鑑 × 買斷制<span>Offline Harvest Basket · Codex · Buy Once</span></figcaption></figure>
+  <figure><video src="videos/farm.mp4" poster="videos/farm.jpg" controls playsinline preload="none"></video><figcaption>家園菜圃 × 農舍 × 共享倉庫<span>Garden Plots · Farmhouse · Shared Stash</span></figcaption></figure>
 </div>
 
 <h2>遊戲畫面 Screenshots</h2>
@@ -84,13 +82,8 @@
 </footer>
 </main>
 <script>
-  // 首頁精華片：預設靜音自動播放（瀏覽器規定），按鈕切換聲音；播其他影片時先暫停精華片
-  const hero = document.getElementById('hero'), btn = document.getElementById('sound');
-  btn.addEventListener('click', () => {
-    hero.muted = !hero.muted;
-    if (!hero.muted) { hero.currentTime = 0; hero.play(); }
-    btn.textContent = hero.muted ? '🔊 開聲音' : '🔇 靜音';
-  });
+  // 首頁精華片：固定靜音自動循環（影片本身也不含音軌）；播其他影片時先暫停精華片
+  const hero = document.getElementById('hero');
   document.querySelectorAll('.vids video').forEach(v => v.addEventListener('play', () => {
     hero.pause();
     document.querySelectorAll('.vids video').forEach(o => { if (o !== v) o.pause(); });
