@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>支援 Support｜一鋤定江山 One Hoe to Rule</title>
+<title>支援｜一鋤定江山 One Hoe to Rule</title>
 <style>
-  body { margin: 0; font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif; line-height: 1.75; color: #3b2a1a; background: #fbf3e4; }
+  body { margin: 0; font-family: -apple-system, "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Helvetica Neue", sans-serif; line-height: 1.75; color: #3b2a1a; background: #fbf3e4; }
   main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
   header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
   header img { width: 72px; height: 72px; border-radius: 16px; }
@@ -14,18 +14,27 @@
   h3 { margin-bottom: 0.2em; }
   nav a { color: #2f7a35; margin-right: 16px; }
   .contact { background: #fff8ea; border: 2px solid #e2c99b; border-radius: 12px; padding: 12px 16px; }
+  .lang { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .lang button { font: inherit; font-size: .85rem; border: 1px solid #d9c6a5; background: #fff8ea; color: #5a4630; padding: 4px 12px; border-radius: 999px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: #2f7a35; border-color: #2f7a35; color: #fff; }
 </style>
 </head>
 <body>
 <main>
+<nav class="lang" aria-label="Language">
+  <button type="button" data-lang="zh">繁中</button>
+  <button type="button" data-lang="en">English</button>
+  <button type="button" data-lang="ja">日本語</button>
+  <button type="button" data-lang="ko">한국어</button>
+</nav>
 <header><img src="icon.png" alt=""><h1>一鋤定江山 One Hoe to Rule</h1></header>
-<nav><a href="index.html">首頁 Home</a><a href="privacy.html">隱私權政策 Privacy</a><a href="#en">English</a></nav>
 
+<section data-section="zh" lang="zh-Hant">
+<nav><a href="index.html" data-keep-lang>首頁</a><a href="privacy.html" data-keep-lang>隱私權政策</a></nav>
 <h2>客服與支援</h2>
 <p class="contact">遇到問題或有建議，歡迎來信：<strong>bloomgridsupport@gmail.com</strong><br>
 來信時請附上：手機型號、iOS 版本、遊戲版本（App Store 頁面的「版本紀錄」可看到），以及問題發生的步驟或截圖。我們通常會在 3 個工作天內回覆。</p>
 <p>也歡迎加入 <a href="https://discord.gg/tB3EA4BB5w" target="_blank" rel="noopener">Discord 社群</a>，和其他玩家交流攻略、回報問題。</p>
-
 <h3>需要網路或帳號嗎？</h3>
 <p>不需要。本遊戲可以完全離線遊玩，也不用註冊帳號。</p>
 <h3>進度會不會不見？</h3>
@@ -36,8 +45,11 @@
 <p>到「設定」把幀率改成「30（省電）」，並關閉「大招靈獸動畫」，可以明顯省電。</p>
 <h3>可以換語言嗎？</h3>
 <p>可以。在「設定」可切換 14 種語言，預設跟著手機系統語言。</p>
+</section>
 
-<h2 id="en">Support</h2>
+<section data-section="en" lang="en">
+<nav><a href="index.html" data-keep-lang>Home</a><a href="privacy.html" data-keep-lang>Privacy Policy</a></nav>
+<h2>Support</h2>
 <p class="contact">Questions or feedback? Email us at <strong>bloomgridsupport@gmail.com</strong><br>
 Please include your device model, iOS version, game version (shown under Version History on the App Store page) and the steps or a screenshot of the problem. We usually reply within 3 business days.</p>
 <p>You are also welcome to join our <a href="https://discord.gg/tB3EA4BB5w" target="_blank" rel="noopener">Discord community</a> to share tips with other players and report issues.</p>
@@ -48,9 +60,48 @@ Please include your device model, iOS version, game version (shown under Version
 <h3>How do I play?</h3>
 <p>Play in landscape. Drag on the left half of the screen to move; your hero attacks automatically. The buttons at the bottom right are for your dash skill, skill tree, backpack and pause.</p>
 <h3>My phone gets hot or the battery drains fast.</h3>
-<p>Open Settings, set the frame rate to "30 (Battery Saver)" and turn off "Ultimate Spirit Animations."</p>
+<p>Open Settings, set Frame Rate to "30 (Battery Saver)" and turn off "Ultimate Spirit Animations."</p>
 <h3>Can I change the language?</h3>
 <p>Yes. Settings lets you choose from 14 languages; by default the game follows your device language.</p>
+</section>
+
+<section data-section="ja" lang="ja">
+<nav><a href="index.html" data-keep-lang>ホーム</a><a href="privacy.html" data-keep-lang>プライバシーポリシー</a></nav>
+<h2>サポート</h2>
+<p class="contact">ご質問・ご意見はメールでお寄せください：<strong>bloomgridsupport@gmail.com</strong><br>
+お問い合わせの際は、端末の機種、iOS のバージョン、ゲームのバージョン（App Store ページの「バージョン履歴」で確認できます）、問題が起きた手順またはスクリーンショットを添えてください。通常 3 営業日以内に返信します。</p>
+<p><a href="https://discord.gg/tB3EA4BB5w" target="_blank" rel="noopener">Discord コミュニティ</a>では、ほかのプレイヤーと攻略情報を交換したり、不具合を報告したりできます。</p>
+<h3>インターネット接続やアカウントは必要ですか？</h3>
+<p>必要ありません。完全オフラインで遊べ、アカウント登録も不要です。</p>
+<h3>進行状況が消えることはありますか？</h3>
+<p>進行状況はお使いの端末に、キャラクターごとに保存されます。アプリを削除すると進行状況も削除されますのでご注意ください。機種変更の際は、iCloud またはパソコンのバックアップから端末ごと復元してください。</p>
+<h3>操作方法は？</h3>
+<p>横画面でプレイします。画面の左半分をドラッグして移動すると、キャラクターが自動で攻撃します。右下には移動スキル、スキルツリー、バッグ、ポーズのボタンがあります。</p>
+<h3>端末が熱くなる・電池の減りが早い</h3>
+<p>「設定」でフレームレートを「30（省電力）」にし、「大技の霊獣アニメ」をオフにすると、消費電力を大きく抑えられます。</p>
+<h3>言語は変更できますか？</h3>
+<p>できます。「設定」で 14 言語から選べます。初期設定では端末の言語に合わせます。</p>
+</section>
+
+<section data-section="ko" lang="ko">
+<nav><a href="index.html" data-keep-lang>홈</a><a href="privacy.html" data-keep-lang>개인정보 처리방침</a></nav>
+<h2>고객 지원</h2>
+<p class="contact">문의나 의견은 이메일로 보내 주세요: <strong>bloomgridsupport@gmail.com</strong><br>
+문의하실 때 기기 모델, iOS 버전, 게임 버전(App Store 페이지의 '버전 기록'에서 확인 가능), 문제가 발생한 과정이나 스크린샷을 함께 보내 주세요. 보통 영업일 기준 3일 이내에 답변드립니다.</p>
+<p><a href="https://discord.gg/tB3EA4BB5w" target="_blank" rel="noopener">Discord 커뮤니티</a>에서 다른 플레이어와 공략을 나누고 문제를 제보할 수도 있습니다.</p>
+<h3>인터넷 연결이나 계정이 필요한가요?</h3>
+<p>필요 없습니다. 완전 오프라인으로 플레이할 수 있으며 계정 등록도 필요 없습니다.</p>
+<h3>진행 상황이 사라질 수 있나요?</h3>
+<p>진행 상황은 기기에 캐릭터별로 저장됩니다. 앱을 삭제하면 진행 상황도 함께 삭제되니 주의해 주세요. 새 기기로 바꿀 때는 iCloud 또는 컴퓨터 백업으로 기기 전체를 복원하면 됩니다.</p>
+<h3>조작 방법은?</h3>
+<p>가로 화면으로 플레이합니다. 화면 왼쪽 절반을 드래그해 이동하면 캐릭터가 자동으로 공격합니다. 오른쪽 아래에는 이동기, 스킬 트리, 가방, 일시정지 버튼이 있습니다.</p>
+<h3>기기가 뜨거워지거나 배터리가 빨리 닳아요</h3>
+<p>'설정'에서 프레임 레이트를 '30(절전)'으로 바꾸고 '궁극기 영수 애니메이션'을 끄면 전력 소모를 크게 줄일 수 있습니다.</p>
+<h3>언어를 바꿀 수 있나요?</h3>
+<p>네. '설정'에서 14개 언어 중에서 고를 수 있으며, 기본값은 기기 언어를 따릅니다.</p>
+</section>
 </main>
+<script type="application/json" id="titles">{"zh": "支援｜一鋤定江山 One Hoe to Rule", "en": "Support | One Hoe to Rule", "ja": "サポート｜One Hoe to Rule", "ko": "고객 지원 | One Hoe to Rule"}</script>
+<script src="lang.js"></script>
 </body>
 </html>
