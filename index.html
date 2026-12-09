@@ -87,9 +87,9 @@
 
 <h2 data-i18n="h_shots">遊戲畫面</h2>
 <div class="shots">
-  <img src="01_fight.jpg" alt="">
-  <img src="02_boss.jpg" alt="">
-  <img src="05_home.jpg" alt="">
+  <img src="01_fight.jpg" data-s="01_fight" alt="">
+  <img src="02_boss.jpg" data-s="02_boss" alt="">
+  <img src="05_home.jpg" data-s="05_home" alt="">
 </div>
 
 <footer>
@@ -175,6 +175,11 @@
       v.poster = dir + v.dataset.v + '.jpg';
       v.src = src;
       if (v.id === 'hero') v.play().catch(() => {});
+    });
+    // 遊戲截圖也換成該語言的介面（中文在根目錄，其他在 shots/<lang>/）
+    document.querySelectorAll('img[data-s]').forEach(im => {
+      const src = (lang === 'zh' ? '' : 'shots/' + lang + '/') + im.dataset.s + '.jpg';
+      if (im.getAttribute('src') !== src) im.src = src;
     });
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
