@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一鋤定江山 One Hoe to Rule</title>
+<title>一鋤定江山 Veggie Brawl</title>
 <meta name="description" content="割草打怪、轉職養成的農場冒險。6 大職業、24 種轉職、20 隻蔬菜首領，離線也能玩。">
 <style>
   body { margin: 0; font-family: -apple-system, "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Helvetica Neue", sans-serif; line-height: 1.7; color: #3b2a1a; background: #fbf3e4; }
@@ -53,15 +53,15 @@
   <button type="button" data-lang="ko">한국어</button>
 </nav>
 <header>
-  <img src="icon.png" alt="一鋤定江山 One Hoe to Rule">
+  <img src="icon.png" alt="一鋤定江山 Veggie Brawl">
   <div>
-    <h1 data-i18n="title">一鋤定江山 One Hoe to Rule</h1>
+    <h1 data-i18n="title">一鋤定江山 Veggie Brawl</h1>
     <p class="sub" data-i18n="sub">割草打怪、轉職養成的農場冒險</p>
   </div>
 </header>
 
 <div class="hero">
-  <video id="hero" src="videos/hero.mp4" poster="videos/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="One Hoe to Rule trailer"></video>
+  <video id="hero" data-v="hero" autoplay muted loop playsinline preload="auto" aria-label="Veggie Brawl trailer"></video>
 </div>
 <p class="store"><a href="https://apps.apple.com/app/id6844479718" target="_blank" rel="noopener"><small>iPhone／iPad</small><span data-i18n="store">在 App Store 下載</span></a></p>
 
@@ -71,18 +71,18 @@
   <li data-i18n="f2">地形會改變戰局：乾草助燃、水池滅火、泥巴拖慢敵人</li>
   <li data-i18n="f3">自己決定何時召喚首領，越早擊倒戰利品越好</li>
   <li data-i18n="f4">10 章 50 關闖關模式＋10 分鐘遠征模式</li>
-  <li data-i18n="f5">一次買斷：完全離線、免帳號、無廣告、無內購，支援 14 種語言</li>
+  <li data-i18n="f5">一次付費玩到底：完全離線、免帳號、無廣告、無抽卡，支援 14 種語言</li>
 </ul>
 <p class="discord"><a href="https://discord.gg/tB3EA4BB5w" target="_blank" rel="noopener" data-i18n="discord">加入 Discord 社群</a></p>
 
 <h2 data-i18n="h_videos">系統介紹影片</h2>
 <div class="vids">
-  <figure><video src="videos/spirits.mp4" poster="videos/spirits.jpg" controls playsinline preload="none"></video><figcaption data-i18n="v1">守護靈獸大招</figcaption></figure>
-  <figure><video src="videos/bosses.mp4" poster="videos/bosses.jpg" controls playsinline preload="none"></video><figcaption data-i18n="v2">50 道關卡 × 20 巨型首領</figcaption></figure>
-  <figure><video src="videos/biomes.mp4" poster="videos/biomes.jpg" controls playsinline preload="none"></video><figcaption data-i18n="v3">活著的菜園與環境連鎖</figcaption></figure>
-  <figure><video src="videos/classes.mp4" poster="videos/classes.jpg" controls playsinline preload="none"></video><figcaption data-i18n="v4">6 大職業 × 24 種轉職</figcaption></figure>
-  <figure><video src="videos/basket.mp4" poster="videos/basket.jpg" controls playsinline preload="none"></video><figcaption data-i18n="v5">離線收成籃 × 圖鑑 × 買斷制</figcaption></figure>
-  <figure><video src="videos/farm.mp4" poster="videos/farm.jpg" controls playsinline preload="none"></video><figcaption data-i18n="v6">家園菜圃 × 農舍 × 共享倉庫</figcaption></figure>
+  <figure><video data-v="spirits" controls playsinline preload="none"></video><figcaption data-i18n="v1">守護靈獸大招</figcaption></figure>
+  <figure><video data-v="bosses" controls playsinline preload="none"></video><figcaption data-i18n="v2">50 道關卡 × 20 巨型首領</figcaption></figure>
+  <figure><video data-v="biomes" controls playsinline preload="none"></video><figcaption data-i18n="v3">活著的菜園與環境連鎖</figcaption></figure>
+  <figure><video data-v="classes" controls playsinline preload="none"></video><figcaption data-i18n="v4">6 大職業 × 24 種轉職</figcaption></figure>
+  <figure><video data-v="basket" controls playsinline preload="none"></video><figcaption data-i18n="v5">離線收成籃 × 圖鑑 × 一次付費</figcaption></figure>
+  <figure><video data-v="farm" controls playsinline preload="none"></video><figcaption data-i18n="v6">家園菜圃 × 農舍 × 共享倉庫</figcaption></figure>
 </div>
 
 <h2 data-i18n="h_shots">遊戲畫面</h2>
@@ -107,45 +107,45 @@
 
   // 四語切換：網址 ?lang= ＞ 上次選的 ＞ 瀏覽器語言 ＞ 英文
   const T = {
-    zh: { html: 'zh-Hant', doc: '一鋤定江山 One Hoe to Rule',
-      desc: '割草打怪、轉職養成的農場冒險。6 大職業、24 種轉職、20 隻蔬菜首領，一次買斷、離線也能玩。',
-      title: '一鋤定江山 One Hoe to Rule', sub: '割草打怪、轉職養成的農場冒險', store: '在 App Store 下載',
+    zh: { html: 'zh-Hant', doc: '一鋤定江山 Veggie Brawl',
+      desc: '割草打怪、轉職養成的農場冒險。6 大職業、24 種轉職、20 隻蔬菜首領，一次付費玩到底、離線也能玩。',
+      title: '一鋤定江山 Veggie Brawl', sub: '割草打怪、轉職養成的農場冒險', store: '在 App Store 下載',
       intro: '蔬菜們造反了！拿起鋤頭、菜刀和澆水壺，守護你的菜園。角色自動攻擊，你只要拖曳走位、躲開首領大招，從升級三選一挑出最強搭配，把戰利品帶回家園越玩越強。',
       f1: '6 大職業 × 24 種轉職，每一條都有專屬招式與技能線', f2: '地形會改變戰局：乾草助燃、水池滅火、泥巴拖慢敵人',
       f3: '自己決定何時召喚首領，越早擊倒戰利品越好', f4: '10 章 50 關闖關模式＋10 分鐘遠征模式',
-      f5: '一次買斷：完全離線、免帳號、無廣告、無內購，支援 14 種語言', discord: '加入 Discord 社群',
+      f5: '一次付費玩到底：完全離線、免帳號、無廣告、無抽卡，支援 14 種語言', discord: '加入 Discord 社群',
       h_videos: '系統介紹影片', v1: '守護靈獸大招', v2: '50 道關卡 × 20 巨型首領', v3: '活著的菜園與環境連鎖',
-      v4: '6 大職業 × 24 種轉職', v5: '離線收成籃 × 圖鑑 × 買斷制', v6: '家園菜圃 × 農舍 × 共享倉庫',
+      v4: '6 大職業 × 24 種轉職', v5: '離線收成籃 × 圖鑑 × 一次付費', v6: '家園菜圃 × 農舍 × 共享倉庫',
       h_shots: '遊戲畫面', support: '支援', privacy: '隱私權政策' },
-    en: { html: 'en', doc: 'One Hoe to Rule – Farm Survivor Action RPG',
-      desc: 'A one-thumb farm survivor action RPG. 6 classes, 24 job advancements, 20 veggie bosses. Buy once, play offline, no ads.',
-      title: 'One Hoe to Rule', sub: 'Farm Survivor Action RPG', store: 'Download on the App Store',
+    en: { html: 'en', doc: 'Veggie Brawl – Farm Survivor Action RPG',
+      desc: 'A one-thumb farm survivor action RPG. 6 classes, 24 job advancements, 20 veggie bosses. Pay once, play it all, offline, no ads.',
+      title: 'Veggie Brawl', sub: 'Farm Survivor Action RPG', store: 'Download on the App Store',
       intro: 'The vegetables have revolted! Grab your hoe, kitchen knife and watering can, and defend your garden. Your hero attacks automatically — just drag to move, dodge boss attacks, pick the best of three upgrades each time you level up, and bring your loot home to grow stronger.',
       f1: '6 classes × 24 job advancements, each with its own signature move and skill line', f2: 'Terrain changes the fight: hay fuels fire, ponds douse flames, mud slows enemies down',
       f3: 'Summon the boss when you choose — the faster you win, the better the loot', f4: 'Stage mode with 10 chapters and 50 stages, plus a 10-minute Expedition mode',
-      f5: 'Buy once: fully offline, no account, no ads, no in-app purchases, 14 languages', discord: 'Join our Discord',
+      f5: 'Pay once, play it all: fully offline, no account, no ads, no gacha, 14 languages', discord: 'Join our Discord',
       h_videos: 'Gameplay Videos', v1: 'Guardian Spirit Ultimates', v2: '50 Stages · 20 Giant Bosses', v3: 'Living Biomes & Terrain Combos',
-      v4: '6 Classes · 24 Job Paths', v5: 'Offline Harvest Basket · Codex · Buy Once', v6: 'Garden Plots · Farmhouse · Shared Storage',
+      v4: '6 Classes · 24 Job Paths', v5: 'Offline Harvest Basket · Codex · Pay Once', v6: 'Garden Plots · Farmhouse · Shared Storage',
       h_shots: 'Screenshots', support: 'Support', privacy: 'Privacy Policy' },
-    ja: { html: 'ja', doc: 'One Hoe to Rule（一鋤定江山）– 農場サバイバー・アクションRPG',
-      desc: '片手で遊べる農場サバイバー・アクションRPG。6クラス・24の転職・20体の野菜ボス。買い切り、オフライン、広告なし。',
-      title: 'One Hoe to Rule', sub: '農場サバイバー・アクションRPG', store: 'App Store からダウンロード',
+    ja: { html: 'ja', doc: 'Veggie Brawl（一鋤定江山）– 農場サバイバー・アクションRPG',
+      desc: '片手で遊べる農場サバイバー・アクションRPG。6クラス・24の転職・20体の野菜ボス。一度の支払いで全部遊べる、オフライン、広告なし。',
+      title: 'Veggie Brawl', sub: '農場サバイバー・アクションRPG', store: 'App Store からダウンロード',
       intro: '野菜たちが反乱を起こした！クワ、包丁、じょうろを手に、菜園を守り抜こう。攻撃はオート。ドラッグで移動してボスの大技をかわし、レベルアップごとに3択から最強の組み合わせを選んで、戦利品をホームに持ち帰ってどんどん強くなろう。',
       f1: '6つのクラス × 24の転職。それぞれ専用の技とスキルラインを持つ', f2: '地形で戦況が変わる：干し草は火を強め、池は炎を消し、泥は敵の足を止める',
       f3: 'ボスを呼ぶタイミングは自分で決める。早く倒すほど戦利品が豪華に', f4: '全10章50ステージのステージモード＋10分間の遠征モード',
-      f5: '買い切り：完全オフライン、アカウント不要、広告なし、アプリ内課金なし、14言語対応', discord: 'Discord コミュニティに参加',
+      f5: '一度の支払いで全部遊べる：完全オフライン、アカウント不要、広告なし、ガチャなし、14言語対応', discord: 'Discord コミュニティに参加',
       h_videos: 'ゲーム紹介ムービー', v1: '守護霊獣の大技', v2: '50ステージ × 20体の巨大ボス', v3: '生きている菜園と地形コンボ',
-      v4: '6クラス × 24の転職', v5: 'オフライン収穫かご・図鑑・買い切り', v6: '菜園・農家・共用倉庫',
+      v4: '6クラス × 24の転職', v5: 'オフライン収穫かご・図鑑・一回払い', v6: '菜園・農家・共用倉庫',
       h_shots: 'スクリーンショット', support: 'サポート', privacy: 'プライバシーポリシー' },
-    ko: { html: 'ko', doc: 'One Hoe to Rule(一鋤定江山) – 농장 서바이버 액션 RPG',
-      desc: '한 손으로 즐기는 농장 서바이버 액션 RPG. 6개 클래스, 24가지 전직, 20마리 채소 보스. 한 번 구매, 오프라인, 광고 없음.',
-      title: 'One Hoe to Rule', sub: '농장 서바이버 액션 RPG', store: 'App Store에서 다운로드',
+    ko: { html: 'ko', doc: 'Veggie Brawl(一鋤定江山) – 농장 서바이버 액션 RPG',
+      desc: '한 손으로 즐기는 농장 서바이버 액션 RPG. 6개 클래스, 24가지 전직, 20마리 채소 보스. 한 번 결제로 전부 플레이, 오프라인, 광고 없음.',
+      title: 'Veggie Brawl', sub: '농장 서바이버 액션 RPG', store: 'App Store에서 다운로드',
       intro: '채소들이 반란을 일으켰다! 괭이와 식칼, 물뿌리개를 들고 텃밭을 지켜라. 공격은 자동! 드래그로 이동하며 보스의 필살기를 피하고, 레벨업마다 세 가지 중 최고의 조합을 골라 전리품을 홈으로 가져와 점점 강해지자.',
       f1: '6개 클래스 × 24가지 전직, 각각 전용 기술과 스킬 라인', f2: '지형이 전투를 바꾼다: 건초는 불을 키우고, 연못은 불을 끄고, 진흙은 적을 느리게 한다',
       f3: '보스 소환 타이밍은 직접 결정. 빨리 쓰러뜨릴수록 전리품이 좋아진다', f4: '10챕터 50스테이지의 스테이지 모드 + 10분 원정 모드',
-      f5: '한 번 구매로 끝: 완전 오프라인, 계정 불필요, 광고 없음, 인앱 결제 없음, 14개 언어 지원', discord: 'Discord 커뮤니티 참여',
+      f5: '한 번 결제로 전부 플레이: 완전 오프라인, 계정 불필요, 광고 없음, 뽑기 없음, 14개 언어 지원', discord: 'Discord 커뮤니티 참여',
       h_videos: '게임 소개 영상', v1: '수호 영수 필살기', v2: '50 스테이지 × 20 거대 보스', v3: '살아있는 텃밭과 지형 연쇄',
-      v4: '6 클래스 × 24 전직', v5: '오프라인 수확 바구니 · 도감 · 한 번 구매', v6: '텃밭 · 농가 · 공용 창고',
+      v4: '6 클래스 × 24 전직', v5: '오프라인 수확 바구니 · 도감 · 한 번 결제', v6: '텃밭 · 농가 · 공용 창고',
       h_shots: '스크린샷', support: '지원', privacy: '개인정보 처리방침' }
   };
   function pickLang() {
@@ -167,6 +167,15 @@
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     document.querySelectorAll('footer a[href$=".html"], footer a[href*=".html?"]').forEach(a => { a.href = a.getAttribute('href').split('?')[0] + '?lang=' + lang; });
     if (remember) { try { localStorage.setItem('lang', lang); } catch (e) {} }
+    // 影片與封面換成該語言的解說字幕版（中文放 videos/，其他語言放 videos/<lang>/）
+    const dir = lang === 'zh' ? 'videos/' : 'videos/' + lang + '/';
+    document.querySelectorAll('video[data-v]').forEach(v => {
+      const src = dir + v.dataset.v + '.mp4';
+      if (v.getAttribute('src') === src) return;
+      v.poster = dir + v.dataset.v + '.jpg';
+      v.src = src;
+      if (v.id === 'hero') v.play().catch(() => {});
+    });
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
   setLang(pickLang(), false);
