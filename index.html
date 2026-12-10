@@ -94,7 +94,7 @@
 
 <footer>
   <nav><a href="https://apps.apple.com/app/id6844479718" target="_blank" rel="noopener">App Store</a><a href="support.html" data-i18n="support">支援 Support</a><a href="privacy.html" data-i18n="privacy">隱私權政策 Privacy Policy</a><a href="https://discord.gg/tB3EA4BB5w" target="_blank" rel="noopener">Discord</a></nav>
-  <p>© 2026 CHENG CHAO HSUAN</p>
+  <p>© 2026 CHENG CHAO HSUAN<span id="views" hidden> · <span data-i18n="views">瀏覽次數</span> <b id="views-n"></b></span></p>
 </footer>
 </main>
 <script>
@@ -116,7 +116,7 @@
       f5: '免費開玩，一次解鎖全部（NT$150）：完全離線、免帳號、無廣告、無抽卡，支援 14 種語言', discord: '加入 Discord 社群',
       h_videos: '系統介紹影片', v1: '守護靈獸大招', v2: '50 道關卡 × 20 巨型首領', v3: '活著的菜園與環境連鎖',
       v4: '6 大職業 × 24 種轉職', v5: '離線收成籃 × 圖鑑 × 免費開玩', v6: '家園菜圃 × 農舍 × 共享倉庫',
-      h_shots: '遊戲畫面', support: '支援', privacy: '隱私權政策' },
+      h_shots: '遊戲畫面', support: '支援', privacy: '隱私權政策', views: '瀏覽次數' },
     en: { html: 'en', doc: 'Veggie Brawl – Farm Survivor Action RPG',
       desc: 'A one-thumb farm survivor action RPG. 6 classes, 24 job advancements, 20 veggie bosses. Free to start, one-time full unlock, offline, no ads.',
       title: 'Veggie Brawl', sub: 'Farm Survivor Action RPG', store: 'Download on the App Store',
@@ -126,7 +126,7 @@
       f5: 'Free to start, one-time full unlock: fully offline, no account, no ads, no gacha, 14 languages', discord: 'Join our Discord',
       h_videos: 'Gameplay Videos', v1: 'Guardian Spirit Ultimates', v2: '50 Stages · 20 Giant Bosses', v3: 'Living Biomes & Terrain Combos',
       v4: '6 Classes · 24 Job Paths', v5: 'Offline Harvest Basket · Codex · Free to Start', v6: 'Garden Plots · Farmhouse · Shared Storage',
-      h_shots: 'Screenshots', support: 'Support', privacy: 'Privacy Policy' },
+      h_shots: 'Screenshots', support: 'Support', privacy: 'Privacy Policy', views: 'Views' },
     ja: { html: 'ja', doc: 'Veggie Brawl（一鋤定江山）– 農場サバイバー・アクションRPG',
       desc: '片手で遊べる農場サバイバー・アクションRPG。6クラス・24の転職・20体の野菜ボス。無料で開始、一度の購入で全解放、オフライン、広告なし。',
       title: 'Veggie Brawl', sub: '農場サバイバー・アクションRPG', store: 'App Store からダウンロード',
@@ -136,7 +136,7 @@
       f5: '無料で開始・一度の購入で全解放：完全オフライン、アカウント不要、広告なし、ガチャなし、14言語対応', discord: 'Discord コミュニティに参加',
       h_videos: 'ゲーム紹介ムービー', v1: '守護霊獣の大技', v2: '50ステージ × 20体の巨大ボス', v3: '生きている菜園と地形コンボ',
       v4: '6クラス × 24の転職', v5: 'オフライン収穫かご・図鑑・無料で開始', v6: '菜園・農家・共用倉庫',
-      h_shots: 'スクリーンショット', support: 'サポート', privacy: 'プライバシーポリシー' },
+      h_shots: 'スクリーンショット', support: 'サポート', privacy: 'プライバシーポリシー', views: '閲覧数' },
     ko: { html: 'ko', doc: 'Veggie Brawl(一鋤定江山) – 농장 서바이버 액션 RPG',
       desc: '한 손으로 즐기는 농장 서바이버 액션 RPG. 6개 클래스, 24가지 전직, 20마리 채소 보스. 무료로 시작, 한 번 구매로 전부 해금, 오프라인, 광고 없음.',
       title: 'Veggie Brawl', sub: '농장 서바이버 액션 RPG', store: 'App Store에서 다운로드',
@@ -146,7 +146,7 @@
       f5: '무료로 시작, 한 번 구매로 전부 해금: 완전 오프라인, 계정 불필요, 광고 없음, 뽑기 없음, 14개 언어 지원', discord: 'Discord 커뮤니티 참여',
       h_videos: '게임 소개 영상', v1: '수호 영수 필살기', v2: '50 스테이지 × 20 거대 보스', v3: '살아있는 텃밭과 지형 연쇄',
       v4: '6 클래스 × 24 전직', v5: '오프라인 수확 바구니 · 도감 · 무료로 시작', v6: '텃밭 · 농가 · 공용 창고',
-      h_shots: '스크린샷', support: '지원', privacy: '개인정보 처리방침' }
+      h_shots: '스크린샷', support: '지원', privacy: '개인정보 처리방침', views: '조회수' }
   };
   function pickLang() {
     const q = new URLSearchParams(location.search).get('lang');
@@ -184,6 +184,21 @@
   }
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
   setLang(pickLang(), false);
+  // 瀏覽次數：Abacus 免註冊計數（不用 Cookie、不記錄個人資料）。同一個分頁工作階段只算一次，本機預覽只讀不加。
+  (function () {
+    const base = 'https://abacus.jasoncameron.dev/';
+    const key = 'carlc8101-one-hoe-to-rule/views';
+    let counted = false;
+    try { counted = sessionStorage.getItem('viewed') === '1'; } catch (e) {}
+    const live = location.hostname.endsWith('github.io');
+    const act = (live && !counted) ? 'hit/' : 'get/';
+    fetch(base + act + key).then(r => r.ok ? r.json() : null).then(d => {
+      if (!d || typeof d.value !== 'number') return;
+      if (act === 'hit/') { try { sessionStorage.setItem('viewed', '1'); } catch (e) {} }
+      document.getElementById('views-n').textContent = d.value.toLocaleString();
+      document.getElementById('views').hidden = false;
+    }).catch(() => {});
+  })();
 </script>
 </body>
 </html>
